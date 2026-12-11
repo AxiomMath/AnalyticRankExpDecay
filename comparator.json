@@ -1,0 +1,14 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "AnalyticRankExpDecay.analytic_rank_exp_decay",
+    "AnalyticRankExpDecay.exponential_rank_moment",
+    "AnalyticRankExpDecay.rank_moments"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

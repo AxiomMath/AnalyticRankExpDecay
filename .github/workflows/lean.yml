@@ -1,0 +1,71 @@
+name: Lean
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: lean-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Compile library, Challenge, and Solution
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Free disk space
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /usr/local/.ghcup \
+            /opt/hostedtoolcache /usr/share/swift /usr/local/share/powershell \
+            /usr/local/share/chromium /opt/microsoft /opt/google /opt/az /usr/lib/jvm
+          df -h /
+
+      - name: Add swap space
+        run: |
+          sudo swapoff -a || true
+          sudo rm -f /mnt/swapfile /swapfile
+          sudo fallocate -l 16G /swapfile
+          sudo chmod 600 /swapfile
+          sudo mkswap /swapfile
+          sudo swapon /swapfile
+          free -h
+
+      - name: Install Lean and fetch Mathlib's cache
+        uses: leanprover/lean-action@v1
+        with:
+          auto-config: false
+          use-mathlib-cache: true
+
+      # Tau Ceti publishes its build outputs in a public Lake artifact cache
+      # (https://github.com/TauCetiProject/TauCeti#building). A miss is not fatal:
+      # Lake then builds the missing modules from source.
+      - name: Fetch Tau Ceti's cache
+        env:
+          LAKE_ARTIFACT_CACHE: "true"
+          LAKE_CACHE_DIR: ${{ github.workspace }}/.lake/cache
+        run: |
+          cat > "$RUNNER_TEMP/tauceti-cache.toml" <<'EOF'
+          cache.defaultService = "tauceti-public"
+          [[cache.service]]
+          name = "tauceti-public"
+          kind = "s3"
+          artifactEndpoint = "https://cache.taucetiproject.org/artifacts"
+          revisionEndpoint = "https://cache.taucetiproject.org/revisions"
+          EOF
+          for attempt in 1 2 3; do
+            LAKE_CONFIG="$RUNNER_TEMP/tauceti-cache.toml" lake cache get \
+              --service tauceti-public --repo TauCetiProject/TauCeti --package TauCeti && break
+          done || true
+
+      - name: Build
+        env:
+          LAKE_ARTIFACT_CACHE: "true"
+          LAKE_CACHE_DIR: ${{ github.workspace }}/.lake/cache
+        run: lake build AnalyticRankExpDecay Challenge Solution

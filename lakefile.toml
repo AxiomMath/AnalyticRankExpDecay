@@ -1,0 +1,41 @@
+name = "AnalyticRankExpDecay"
+defaultTargets = ["AnalyticRankExpDecay", "AnalyticRankExpDecayChallenge", "AnalyticRankExpDecaySolution"]
+
+[leanOptions]
+pp.unicode.fun = true
+autoImplicit = false
+relaxedAutoImplicit = false
+maxSynthPendingDepth = 3
+weak.linter.mathlibStandardSet = true
+# Source files carry no copyright header; the licence is in `LICENSE`.
+weak.linter.style.header = false
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+
+[[require]]
+name = "TauCeti"
+git = "https://github.com/TauCetiProject/TauCeti.git"
+rev = "d91980bdc255e6e50506be147ad9bcb88eb9fcc0"
+
+# AxiomMath copy of PrimeNumberTheoremAnd: upstream 471f10c8 (module system, Mathlib fc4f59e5)
+# plus renames of the declarations TauCeti also declares.
+[[require]]
+name = "PrimeNumberTheoremAnd"
+git = "https://github.com/AxiomMath/PrimeNumberTheoremAnd.git"
+rev = "038a90bafc23e2b7fe809dac2a098a8097c3c1be"
+
+[[lean_lib]]
+name = "AnalyticRankExpDecay"
+
+[[lean_lib]]
+name = "AnalyticRankExpDecayChallenge"
+srcDir = "Challenge"
+roots = ["Challenge"]
+
+[[lean_lib]]
+name = "AnalyticRankExpDecaySolution"
+srcDir = "Solution"
+roots = ["Solution"]

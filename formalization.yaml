@@ -1,0 +1,121 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Exponential tails for analytic ranks of quadratic twists"
+  description: >-
+    A Lean formalization of Theorem 1.1 and Corollary 1.2 of Exponential tails for analytic ranks of quadratic twists by Jesse Thorner. Let f be a normalized primitive holomorphic Hecke newform of even weight, arbitrary level and trivial nebentypus, and for a fundamental discriminant Delta let r_{f,Delta} be the order of vanishing at the central point of the L-function of the primitive newform attached to the quadratic twist of f by the Kronecker character of Delta. Assuming the Ramanujan-Petersson bound for holomorphic cusp forms on Gamma_0(N) (Deligne's theorem), the number of fundamental discriminants Delta with D <= |Delta| <= 2D and r_{f,Delta} >= R is at most C_f D exp(-cR) for all D >= 3 and R >= 1, with the absolute rate c = 2^-31 3^-2. Consequently the sum of exp(c r_{f,Delta}/2) over these discriminants is at most C_f D, and the sum of r_{f,Delta}^p is at most C_f D Gamma(p+1) c^-p for every real p >= 1, with C_f independent of p. Every other literature result that the paper requires is proved in the repository, among them the theory of primitive quadratic twists of newforms, the analytic continuation and convexity bound of the symmetric-square L-function, the Rankin-Selberg zero-free region and Li's local Euler factor computations. This repository contains the substantive Lean development, including its Challenge and Solution.
+  authors: ["Dean Cureton"]
+  responsible_maintainers: ["Dean Cureton"]
+  license: "Apache-2.0"
+  affiliations:
+    - name: "Dean Cureton"
+      institution: "Axiom Math"
+
+repository:
+  role: "substantive-development"
+
+sources:
+  - title: "Exponential tails for analytic ranks of quadratic twists"
+    authors: ["Jesse Thorner"]
+    type: "paper"
+    relationship: "formalizes"
+    location: "Theorem 1.1 and Corollary 1.2"
+    note: >-
+      The formal proof follows the argument of the manuscript. The compared theorems formalize Theorem 1.1 (AnalyticRankExpDecay.analytic_rank_exp_decay) and the two bounds (2) and (3) of Corollary 1.2 (AnalyticRankExpDecay.exponential_rank_moment and AnalyticRankExpDecay.rank_moments).
+  - title: "La conjecture de Weil. I"
+    authors: ["Pierre Deligne"]
+    type: "paper"
+    relationship: "background"
+    location: "Publ. Math. IHES 43 (1974), 273-307, Theoreme 8.2"
+    note: >-
+      The Ramanujan-Petersson bound for holomorphic cusp forms of weight k >= 2 on Gamma_0(N), which the manuscript uses and which the compared theorems take as their hypothesis AnalyticRankExpDecay.RamanujanPetersson.
+
+related_formalizations:
+  - id: "https://github.com/leanprover-community/mathlib4"
+    relationship: "builds-on"
+    note: >-
+      Pinned in lake-manifest.json.
+  - id: "https://github.com/TauCetiProject/TauCeti"
+    relationship: "builds-on"
+    note: >-
+      A pinned dependency at d91980bdc255e6e50506be147ad9bcb88eb9fcc0 (newforms, Atkin-Lehner theory, primitive twists, Hecke operators and analytic tools). One library file, AnalyticRankExpDecay/Analysis/Fourier/InversePowers.lean, is adapted from a later Tau Ceti revision; its Apache-2.0 notice is retained in the file.
+  - id: "https://github.com/AxiomMath/PrimeNumberTheoremAnd"
+    relationship: "builds-on"
+    note: >-
+      A pinned dependency at 038a90bafc23e2b7fe809dac2a098a8097c3c1be, a copy of upstream PrimeNumberTheoremAnd 471f10c8 in which the declarations that Tau Ceti also declares are renamed.
+  - id: "https://github.com/AxiomMath/RamanujanPetersson"
+    relationship: "other"
+    note: >-
+      Proves the Ramanujan-Petersson bound for weight k >= 2 on Gamma_0(N) as RamanujanPeterssonGeneral.ramanujan_petersson (commit dd91d58), on another version of Lean and Mathlib. The hypothesis AnalyticRankExpDecay.RamanujanPetersson of the compared theorems restates that theorem's statement verbatim, with the definitions coeff and IsHeckeEigenformAt. We plan to eliminate this hypothesis upon the release of Lean v4.37.0.
+  - id: "https://github.com/google-deepmind/formal-papers"
+    relationship: "builds-on"
+    note: >-
+      Adapted source from PaperLib at commit e40841e3 supplies Rankin-Selberg unfolding and continuation, lattice theta functions and Shimura's theta multiplier (fourteen files). This is source reuse, not a declared Lake package dependency.
+  - id: "https://github.com/ImperialCollegeLondon/FLT"
+    relationship: "builds-on"
+    note: >-
+      Adapted source for geometric Frobenius elements (AnalyticRankExpDecay/LocalParameters/GeometricFrobenius.lean). This is source reuse, not a declared Lake package dependency.
+  - id: "https://github.com/tomdif/RamanujanLean"
+    relationship: "builds-on"
+    note: >-
+      Adapted source from commit f80eda88 (MIT License) supplies Stirling bounds for Gamma ratios, a Phragmen-Lindelof principle and convexity bounds for Hecke L-functions (two files). This is source reuse, not a declared Lake package dependency.
+  - id: "https://github.com/michael-haufschild-gib/rh-formal-atlas"
+    relationship: "builds-on"
+    note: >-
+      Adapted source (MIT License) supplies bounds for the completed zeta function on vertical strips (one file). This is source reuse, not a declared Lake package dependency.
+  - id: "https://github.com/xiyin137/OSreconstruction"
+    relationship: "builds-on"
+    note: >-
+      Adapted source from commit 135ed13 (Apache-2.0) supplies Osgood's lemma for separately holomorphic functions (one file, with its copyright notice retained). This is source reuse, not a declared Lake package dependency.
+
+classification:
+  arxiv: ["math.NT"]
+  msc2020: ["11F67", "11F11", "11M41", "11F66"]
+
+status:
+  scope: >-
+    AnalyticRankExpDecay.analytic_rank_exp_decay states Theorem 1.1, and AnalyticRankExpDecay.exponential_rank_moment and AnalyticRankExpDecay.rank_moments state the bounds (2) and (3) of Corollary 1.2, for every normalized primitive holomorphic Hecke newform of even weight k >= 2, level q >= 1 and trivial nebentypus, under the hypothesis AnalyticRankExpDecay.RamanujanPetersson. The full default build passes for all library modules, the Challenge, and the Solution, admitting only the three standard axioms. The sorry counts below exclude the intentional Challenge placeholders.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+  main_results:
+    - declaration: "AnalyticRankExpDecay.analytic_rank_exp_decay"
+      file: "Solution/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "comparator.json"
+    - declaration: "AnalyticRankExpDecay.exponential_rank_moment"
+      file: "Solution/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "comparator.json"
+    - declaration: "AnalyticRankExpDecay.rank_moments"
+      file: "Solution/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "comparator.json"
+
+automation:
+  methods:
+    - method: "manual"
+      tool_setup: >-
+        Dean Cureton directed the formalization and the preparation of this repository, and maintains it.
+    - method: "agent"
+      framework: "AxiomProver"
+      tool_setup: >-
+        Axiom Math's AI system generated the proofs and Lean formalization under Dean Cureton's direction.
+  notes: >-
+    AxiomProver generated the proofs and Lean formalization under human direction. Dean Cureton is responsible for this formalization repository.
+
+fidelity:
+  divergences: >-
+    Challenge/Challenge.lean gives the canonical statements and repeats their definitions from AnalyticRankExpDecay/Basic.lean verbatim. The statements differ from the manuscript as follows. The Ramanujan-Petersson bound, a theorem the manuscript uses, is a hypothesis of the three theorems (AnalyticRankExpDecay.RamanujanPetersson); its statement is that of RamanujanPeterssonGeneral.ramanujan_petersson in AxiomMath/RamanujanPetersson, which proves it on another version of Lean and Mathlib. A newform is a cusp form on Gamma_0(q) with trivial character, of even weight k >= 2, with a_1 = 1, which is an eigenform of every Hecke operator T_n for n >= 1 (with the U-type operators at primes dividing q, given by their action on q-expansions) and is Petersson-orthogonal to all oldforms. The twist (f tensor chi_Delta)^new is a newform whose Hecke eigenvalues agree with those of f twisted by chi_Delta at all primes not dividing 2 q_f q_g |Delta|, chosen by Classical.choice (with f itself as a value if none exists); the library proves that for a fundamental discriminant such a newform exists and is unique. Fundamental discriminants include 1, which does not lie in the families F(D) for D >= 3. The analytic rank is analyticOrderNatAt of the unitarily normalized L-function of the primitive twist at s = 1/2, a natural number; an infinite order would be sent to 0, but these L-functions do not vanish identically. Each of the three theorems has its own constant C_f; the manuscript takes one constant for (1)-(3), which is the maximum of the three. In (3) the constant is independent of p, as in the manuscript.
+
+review:
+  status: "agent-reviewed"
+  notes: >-
+    Agent review and the full default build cover this checkpoint. Agents compared the Challenge statements with Theorem 1.1 and Corollary 1.2 of the manuscript, and the citations in the library with the compiled manuscript.
+
+acknowledgements: >-
+  We thank the Mathlib, Tau Ceti and PrimeNumberTheoremAnd contributors and the authors of the formalizations listed above, whose code is adapted with its notices retained in the source files.
